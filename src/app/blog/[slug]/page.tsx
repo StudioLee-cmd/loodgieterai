@@ -9,7 +9,7 @@ import { getAuthorBySlug } from '@/data/authors';
 import { siteDetails } from '@/data/siteDetails';
 import Container from '@/components/Container';
 import BlogContent from '@/components/BlogContent';
-import ArticleRelated, { readAlso, withReadAlso } from '@/components/ArticleRelated';
+import ArticleRelated, { prepareArticleEnding } from '@/components/ArticleRelated';
 import ArticleScanCta from '@/components/ArticleScanCta';
 import { scrollableWide } from '@/utils/articleHtml';
 import { FiArrowLeft, FiClock } from 'react-icons/fi';
@@ -61,8 +61,7 @@ const BlogPostPage = async ({ params }: { params: Promise<{ slug: string }> }) =
 
     const articleHtml = scrollableWide(await getPostHtml(slug));
     const allPosts = getAllPosts();
-    const alsoRead = readAlso(post, allPosts, articleHtml);
-    const contentHtml = withReadAlso(articleHtml, alsoRead);
+    const { contentHtml, recommendation } = prepareArticleEnding(post, allPosts, articleHtml, SITE_URL);
     const author = getAuthorBySlug(post.authorSlug);
 
 
@@ -182,7 +181,7 @@ const BlogPostPage = async ({ params }: { params: Promise<{ slug: string }> }) =
                         </div>
                     )}
 
-                    <ArticleRelated current={post} posts={allPosts} skip={alsoRead ? [alsoRead.slug] : []} />
+                    <ArticleRelated current={post} posts={allPosts} recommendation={recommendation} />
                 </div>
             </Container>
         </div>
